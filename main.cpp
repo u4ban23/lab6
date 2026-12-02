@@ -36,7 +36,6 @@ void zad5() {
     if (naileelementow !=0 )cout<<static_cast<double>(ilewykonane)/naileelementow*100<<"%"<<endl;
     else cout<<"Wszystkich elementow nie moze byc 0";
 }
-
 void zad6() {
     string text;
     getline(cin,text);
@@ -128,7 +127,15 @@ void zad14() {
 }
 
 void zad15() {
-
+    string text;
+    getline(cin,text);
+    int n = stoi(text);
+    try {
+        cout<<n<<endl;
+    }
+    catch(exception& e) {
+        cout<<"nieprawidlowe dane"<<endl;
+    }
 }
 
 void zad16() {
@@ -158,8 +165,8 @@ int main() {
     // zad11();
     // zad12();
     // zad13();
-    zad14();
-    zad15();
+    // zad14();
+    // zad15();
     zad16();
     zad17();
     zad18();
