@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <sstream>
 using namespace std;
 
 void zad1() {
@@ -139,14 +140,39 @@ void zad15() {
 }
 
 void zad16() {
-
+    string age;
+    cout<<"Type age: ";
+    getline(cin,age);
+    int nage = stoi(age);
+    try {
+        if (0<nage && nage <= 150) cout<<"nalezy to przedzialu";
+        else cout<<"nie nalezy"<<endl;
+    } catch (exception& e) {
+        cout<<"nie mozna przekonwertowac tekstu na liczbe"<<endl;
+    }
 }
-void zad17() {
 
+void zad17() {
+    string text;
+    cout<<"Type text (name surname;age): ";
+    getline(cin,text);
+    string name = text.substr(0, text.find(';'));
+    string age = text.substr(text.find(';')+1);
+
+    try {
+        cout<<name<<" "<<age<<endl;
+    } catch (exception &e) {
+        cout<<"nie mozna przekonwertowac"<<endl;
+    }
 }
 
 void zad18() {
-
+    string nums = "10 21 30";
+    stringstream ss(nums);
+    int a,b,c;
+    ss >> a >> b >> c;
+    cout<<"Sum: "<<a+b+c<<endl;
+    cout<<"Average: "<<static_cast<double>(a+b+c)/3.0<<endl;
 }
 
 
@@ -167,8 +193,8 @@ int main() {
     // zad13();
     // zad14();
     // zad15();
-    zad16();
-    zad17();
+    // zad16();
+    // zad17();
     zad18();
 
 
